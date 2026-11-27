@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernfeld 9 • Micro-Learning: KSt &amp; GewSt</title>
+</head>
+<body style="margin: 0; padding: 16px; background: #f1f5f9;">
+
+<div id="ttt-micro-lf9" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 20px auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); overflow: hidden; color: #1e293b;">
+  
+  <!-- Header -->
+  <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; padding: 20px 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px;">Lernfeld 9 • Micro-Learning</span>
+      <span id="ttt-progress-text" style="font-size: 13px; font-weight: 600; color: #cbd5e1;">Frage 1 von 5</span>
+    </div>
+    <h2 style="margin: 6px 0 4px 0; font-size: 20px; font-weight: 700; line-height: 1.3;">KSt &amp; GewSt: Sitzen die Korrekturen?</h2>
+    <p style="margin: 0; font-size: 13px; color: #cbd5e1;">Prüfungscheck • Halte dein Gesetz (KStG / GewStG / EStG) bereit!</p>
+  </div>
+
+  <!-- Progress Bar -->
+  <div style="width: 100%; height: 6px; background: #e2e8f0;">
+    <div id="ttt-progress-bar" style="width: 20%; height: 100%; background: #2563eb; transition: width 0.3s ease;"></div>
+  </div>
+
+  <!-- Quiz Body -->
+  <div id="ttt-quiz-body" style="padding: 24px;">
+    <div id="ttt-tag" style="display: inline-block; font-size: 12px; font-weight: 600; color: #1d4ed8; background: #eff6ff; padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;"></div>
+    <div id="ttt-question" style="font-size: 16px; font-weight: 600; line-height: 1.55; margin-bottom: 18px; color: #0f172a;"></div>
+    
+    <div id="ttt-options" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <!-- Feedback Box -->
+    <div id="ttt-feedback" style="display: none; margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-size: 14px; line-height: 1.5;"></div>
+
+    <!-- Next Button -->
+    <button id="ttt-next-btn" onclick="tttNextQuestion()" style="display: none; width: 100%; margin-top: 18px; padding: 13px 18px; background: #1e3a8a; color: #ffffff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">Nächste Frage →</button>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="ttt-result-screen" style="display: none; padding: 28px 24px; text-align: center;">
+    <div id="ttt-score-badge" style="display: inline-block; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px;"></div>
+    <h3 id="ttt-result-title" style="margin: 0 0 8px 0; font-size: 22px; color: #0f172a;"></h3>
+    <p id="ttt-result-text" style="margin: 0 auto 20px auto; max-width: 480px; font-size: 15px; line-height: 1.55; color: #475569;"></p>
+
+    <!-- Copy Score for YouTube Comments -->
+    <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 20px;">
+      <p style="margin: 0 0 10px 0; font-size: 13px; color: #475569;">Poste deinen Score unter das YouTube-Video:</p>
+      <button id="ttt-copy-btn" onclick="tttCopyScore()" style="background: #0f172a; color: #ffffff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">📋 Ergebnis für Kommentare kopieren</button>
+      <div id="ttt-copy-msg" style="font-size: 12px; color: #16a34a; margin-top: 6px; display: none;">Kopiert! Jetzt einfach in die Kommentare einfügen.</div>
+    </div>
+
+    <!-- Action Button -->
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button onclick="tttRestart()" style="background: #2563eb; color: #ffffff; border: none; padding: 13px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">↻ Quiz noch einmal starten</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const questions = [
+    {
+      tag: "KStG • Nichtabziehbare Aufwendungen",
+      q: "Die Muster-GmbH hat im Wirtschaftsjahr 12.000 € Körperschaftsteuer-Vorauszahlungen sowie 1.500 € Säumniszuschläge zur KSt als Aufwand verbucht. Wie ist der handelsrechtliche Jahresüberschuss für die KSt-Ermittlung zu korrigieren?",
+      options: [
+        "Gar nicht, da es sich um betrieblich veranlasste Steuerzahlungen handelt.",
+        "Außerbilanzielle Hinzurechnung von 13.500 € gemäß § 10 Nr. 2 KStG.",
+        "Außerbilanzielle Hinzurechnung nur der 12.000 € KSt; die Säumniszuschläge bleiben abziehbar.",
+        "Innerbilanzielle Aktivierung als Forderung gegen das Finanzamt."
+      ],
+      correct: 1,
+      explanation: "<strong>Richtig: + 13.500 € außerbilanziell (§ 10 Nr. 2 KStG).</strong> Nach § 10 Nr. 2 KStG sind sowohl die Steuern vom Einkommen (KSt) als auch die darauf entfallenden steuerlichen Nebenleistungen (hier Säumniszuschläge nach § 3 Abs. 4 AO) nicht abziehbar."
+    },
+    {
+      tag: "KStG • Verdeckte Gewinnausschüttung (vGA)",
+      q: "Der alleinige Gesellschafter-Geschäftsführer einer GmbH erhält ein monatliches Gehalt, das um 2.000 € über dem fremdüblichen Gehalt liegt (24.000 € p. a.). Der Gewinn der GmbH wurde dadurch gemindert. Was ist die Folge?",
+      options: [
+        "Es liegt eine offene Gewinnausschüttung vor; keine Korrektur bei der GmbH.",
+        "Es liegt eine vGA nach § 8 Abs. 3 Satz 2 KStG vor: außerbilanzielle Hinzurechnung von 24.000 €.",
+        "Die 24.000 € sind nach § 4 Abs. 5 EStG zu 30 % nicht abziehbar.",
+        "Keine Auswirkung bei der GmbH, da der Gesellschafter das Gehalt bereits versteuert."
+      ],
+      correct: 1,
+      explanation: "<strong>Richtig: § 8 Abs. 3 Satz 2 KStG (+ 24.000 € außerbilanziell).</strong> Eine vGA darf das Einkommen der Kapitalgesellschaft nicht mindern. Da die Gehaltszahlung den Jahresüberschuss bereits gemindert hat, wird der unangemessene Teil außerbilanziell hinzugerechnet."
+    },
+    {
+      tag: "GewStG • Steuerpflicht & Freibetrag",
+      q: "Die Alpha-GmbH erzielt einen Gewerbeertrag von 85.000 €. Welcher Freibetrag nach § 11 Abs. 1 Satz 3 GewStG steht ihr bei der Ermittlung des Steuermessbetrags zu?",
+      options: [
+        "24.500 € wie bei Einzelunternehmen und Personengesellschaften.",
+        "5.000 € (Freibetrag für juristische Personen).",
+        "0 € – Kapitalgesellschaften erhalten keinen Freibetrag nach § 11 Abs. 1 Satz 3 GewStG.",
+        "10.000 € im ersten Jahr nach der Gründung."
+      ],
+      correct: 2,
+      explanation: "<strong>Richtig: 0 € Freibetrag!</strong> Klassische Klausurfalle: Der Freibetrag von 24.500 € (§ 11 Abs. 1 Satz 3 Nr. 1 GewStG) gilt nur für natürliche Personen und Personengesellschaften – nicht für Kapitalgesellschaften (§ 2 Abs. 2 GewStG)."
+    },
+    {
+      tag: "GewStG • Hinzurechnungen (§ 8 Nr. 1 GewStG)",
+      q: "Bei einer GmbH sind im Gewinn aus Gewerbebetrieb 180.000 € Schuldzinsen und 80.000 € Miete für Betriebsgrundstücke (unbewegliche Wirtschaftsgüter) als Aufwand enthalten. Wie hoch ist die Hinzurechnung nach § 8 Nr. 1 GewStG?",
+      options: [
+        "5.000 €",
+        "10.000 €",
+        "65.000 €",
+        "20.000 €"
+      ],
+      correct: 0,
+      explanation: "<strong>Richtig: 5.000 €.</strong> Berechnung: 100 % der Schuldzinsen (180.000 €) + 50 % der Immobilienmiete (40.000 € nach § 8 Nr. 1 Buchst. e GewStG) = 220.000 €. Abzüglich Freibetrag von 200.000 € = 20.000 €. Davon 25 % (§ 8 Nr. 1 GewStG) = <strong>5.000 € Hinzurechnung</strong>."
+    },
+    {
+      tag: "GewStG & EStG • Nichtabziehbarkeit der GewSt",
+      q: "Die Gewerbesteuer-Vorauszahlungen von 9.000 € wurden in der Buchführung der GmbH auf dem Aufwandskonto „Gewerbesteuer“ gebucht. Wie erfolgt die Korrektur?",
+      options: [
+        "Gar nicht, Gewerbesteuer ist eine abziehbare Betriebsausgabe.",
+        "Außerbilanzielle Hinzurechnung von 9.000 € nach § 4 Abs. 5b EStG (i. V. m. § 8 Abs. 1 KStG).",
+        "Hinzurechnung nur bei der Körperschaftsteuer, nicht aber bei der Gewerbesteuer.",
+        "Abzug der Gewerbesteuer als Sonderausgabe."
+      ],
+      correct: 1,
+      explanation: "<strong>Richtig: § 4 Abs. 5b EStG (+ 9.000 €).</strong> Die Gewerbesteuer und die darauf entfallenden Nebenleistungen sind keine Betriebsausgaben. Da sie den Bilanzgewinn gemindert haben, werden sie außerbilanziell für KSt und GewSt wieder hinzugerechnet."
+    }
+  ];
+
+  let currentIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  const elTag = document.getElementById("ttt-tag");
+  const elQuestion = document.getElementById("ttt-question");
+  const elOptions = document.getElementById("ttt-options");
+  const elFeedback = document.getElementById("ttt-feedback");
+  const elNextBtn = document.getElementById("ttt-next-btn");
+  const elProgressText = document.getElementById("ttt-progress-text");
+  const elProgressBar = document.getElementById("ttt-progress-bar");
+  const elQuizBody = document.getElementById("ttt-quiz-body");
+  const elResultScreen = document.getElementById("ttt-result-screen");
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[currentIdx];
+    elProgressText.textContent = `Frage ${currentIdx + 1} von ${questions.length}`;
+    elProgressBar.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+    elTag.textContent = item.tag;
+    elQuestion.textContent = item.q;
+    elFeedback.style.display = "none";
+    elNextBtn.style.display = "none";
+    elNextBtn.textContent = currentIdx === questions.length - 1 ? "Auswertung anzeigen →" : "Nächste Frage →";
+
+    elOptions.innerHTML = "";
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.style.cssText = "text-align: left; padding: 13px 15px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; line-height: 1.45; color: #1e293b; cursor: pointer; transition: all 0.15s ease;";
+      btn.onmouseover = () => { if (!answered) btn.style.borderColor = "#2563eb"; };
+      btn.onmouseout = () => { if (!answered) btn.style.borderColor = "#cbd5e1"; };
+      btn.onclick = () => selectOption(idx, btn);
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function selectOption(selectedIdx, clickedBtn) {
+    if (answered) return;
+    answered = true;
+    const item = questions[currentIdx];
+    const buttons = elOptions.querySelectorAll("button");
+
+    buttons.forEach((b, idx) => {
+      b.style.cursor = "default";
+      if (idx === item.correct) {
+        b.style.background = "#dcfce7";
+        b.style.borderColor = "#16a34a";
+        b.style.color = "#14532d";
+        b.style.fontWeight = "600";
+      } else if (idx === selectedIdx) {
+        b.style.background = "#fee2e2";
+        b.style.borderColor = "#dc2626";
+        b.style.color = "#7f1d1d";
+      } else {
+        b.style.opacity = "0.65";
+      }
+    });
+
+    if (selectedIdx === item.correct) {
+      score++;
+      elFeedback.style.background = "#f0fdf4";
+      elFeedback.style.border = "1px solid #bbf7d0";
+      elFeedback.style.color = "#166534";
+    } else {
+      elFeedback.style.background = "#fef2f2";
+      elFeedback.style.border = "1px solid #fecaca";
+      elFeedback.style.color = "#991b1b";
+    }
+
+    elFeedback.innerHTML = item.explanation;
+    elFeedback.style.display = "block";
+    elNextBtn.style.display = "block";
+  }
+
+  window.tttNextQuestion = function() {
+    if (currentIdx < questions.length - 1) {
+      currentIdx++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  };
+
+  function showResult() {
+    elQuizBody.style.display = "none";
+    elResultScreen.style.display = "block";
+    elProgressText.textContent = "Abgeschlossen";
+
+    const badge = document.getElementById("ttt-score-badge");
+    const title = document.getElementById("ttt-result-title");
+    const text = document.getElementById("ttt-result-text");
+
+    badge.textContent = `${score} von ${questions.length} Punkten`;
+
+    if (score === 5) {
+      badge.style.background = "#dcfce7";
+      badge.style.color = "#166534";
+      title.textContent = "Prüfungsreife erreicht! 🏆";
+      text.textContent = "Stark! Die außerbilanzielle Korrekturtechnik in KSt und GewSt sitzt bei dir auf Kammer-Niveau.";
+    } else if (score >= 3) {
+      badge.style.background = "#dbeafe";
+      badge.style.color = "#1e40af";
+      title.textContent = "Gute Basis – noch Feinschliff nötig! 💪";
+      text.textContent = "Die Grundlagen stehen, aber bei den Hinzurechnungen und Paragrafenketten stecken noch ein paar Klausurfallen.";
+    } else {
+      badge.style.background = "#fef3c7";
+      badge.style.color = "#92400e";
+      title.textContent = "Achtung, Klausurfalle! 📚";
+      text.textContent = "Schau dir das Video zu Lernfeld 9 noch einmal in Ruhe mit Gesetzestext an – danach knackst du die 5/5!";
+    }
+  }
+
+  window.tttCopyScore = function() {
+    const shareText = `Mein Ergebnis im LF 9 Micro-Check (KSt & GewSt): ${score}/5 Punkte! 💪🔥`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).then(() => {
+        document.getElementById("ttt-copy-msg").style.display = "block";
+      });
+    } else {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      document.getElementById("ttt-copy-msg").style.display = "block";
+    }
+  };
+
+  window.tttRestart = function() {
+    currentIdx = 0;
+    score = 0;
+    document.getElementById("ttt-copy-msg").style.display = "none";
+    elResultScreen.style.display = "none";
+    elQuizBody.style.display = "block";
+    renderQuestion();
+  };
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>
